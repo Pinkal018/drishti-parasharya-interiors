@@ -19,6 +19,5 @@
 - `assets/` — photos, one folder per project, and the walkthrough frames
 
 ## Enquiry form
-Enquiries go to Parasharyadrishti@gmail.com through FormSubmit (free).
-The first time the form is sent from a new web address, FormSubmit emails an
-"Activate Form" link to that inbox. Click it once.
+Enquiries are emailed to the studio through Web3Forms (free). The access key is
+`ENQUIRY_KEY` in `index.html` and `index-m.html`; change both if you replace it.

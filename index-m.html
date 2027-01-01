@@ -466,8 +466,8 @@ a{color:inherit}a:hover{color:#B8782A}
 .wt-meta{width:100%}
 .segs{flex:1}
 .seg{flex:1;width:auto}
-.pj-a{width:78cqi;height:360px}
-.pj-b,.pj-c,.pj-d{width:78cqi;height:380px}
+.pj-a{width:78cqi;height:320px}
+.pj-b,.pj-c,.pj-d{width:84cqi;height:320px}
 .pj-row{align-items:stretch}
 .ba-wrap{padding:16px 16px 28px;border-radius:24px}
 .ba-list li{grid-template-columns:minmax(0,1fr);gap:2px}
@@ -555,6 +555,15 @@ a{color:inherit}a:hover{color:#B8782A}
 .fc-i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--amber)}
 @container dr (max-width: 1080px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container dr (max-width: 640px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
+/* phone walkthrough: wide photo on top, room title on the dark panel below */
+@container dr (max-width: 640px){
+.wt-video{height:71%}
+.wt-shade{background:linear-gradient(180deg,rgba(18,13,10,.4) 0%,rgba(18,13,10,.04) 24%,rgba(18,13,10,0) 52%,var(--brown) 71%)}
+.sc-t{top:auto!important;bottom:94px;left:16px!important;right:16px!important;margin:0;width:auto;max-width:none;text-align:left}
+.sc-t h2{font-size:28px!important;text-align:left!important}
+.sc-t .sc-n,.sc-t .sc-cap{font-size:10px!important;letter-spacing:.14em}
+.wt-copy .wt-intro-p{top:auto!important;bottom:60px;width:100%!important;max-width:320px;margin:0!important;font-size:10px!important;letter-spacing:.12em}
+}
 </style>
 </helmet>
 <div class="dr {{rootCls}}" ref="{{r.root}}" style="--tw: {{titleWeight}}">
@@ -1124,8 +1133,9 @@ var DR_SECS = ['work', 'details', 'ba2', 'book', 'services', 'about'];
 
 function wtClamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 
-/* website enquiries are emailed to the studio through FormSubmit */
-var ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/Parasharyadrishti@gmail.com';
+/* website enquiries are emailed to the studio through Web3Forms (this key is meant to be public) */
+var ENQUIRY_ENDPOINT = 'https://api.web3forms.com/submit';
+var ENQUIRY_KEY = '32acefe8-bdf9-43b2-b145-d92f56a6306e';
 
 class Component extends DCLogic {
   constructor(props) {
@@ -1338,7 +1348,8 @@ class Component extends DCLogic {
       if (e && e.preventDefault) e.preventDefault();
       if (self.state.sending) return;
       var f = e.currentTarget, val = function (n) { return f.elements[n] ? f.elements[n].value.trim() : ''; };
-      var data = { _subject: 'New website enquiry from ' + val('name'), _template: 'table', _honey: val('_honey'),
+      if (val('_honey')) return;   /* only bots fill the hidden field */
+      var data = { access_key: ENQUIRY_KEY, subject: 'New website enquiry from ' + val('name'), from_name: 'Drishti Parasharya Interiors website',
         name: val('name'), email: val('email'), 'Type of space': val('type'), message: val('message') || '(no message)' };
       if (self.state.attach) DESIGN_BOOK.forEach(function (st, i) {
         var o = st.options[self.state.bkSel[i]];
