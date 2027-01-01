@@ -7,6 +7,8 @@
 <meta name="description" content="Drishti Parasharya Interiors is an Ahmedabad-based interior design studio for homes, offices, salons, cafés and commercial spaces.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>(function(){if(!window.matchMedia('(max-width: 640px)').matches){location.replace("index.html"+location.search+location.hash)}})();</script>
+<link rel="preload" as="image" href="assets/3101cb95ffe927525399c121e5105b2a.jpg">
+<script src="./walkthrough.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -40,7 +42,7 @@ a{color:inherit}a:hover{color:#B8782A}
 .on-dark .btn-light,.wt .btn-light{background:var(--on);border-color:var(--on);color:var(--ink)}
 .on-dark .btn-light:hover,.wt .btn-light:hover{background:var(--amber);border-color:var(--amber);color:var(--ink)}
 .on-dark .btn-light>.ico,.wt .btn-light>.ico{background:var(--ink);color:var(--on)}
-.on-dark .btn-glass,.wt .btn-glass{background:rgba(247,240,230,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.on-dark .btn-glass,.wt .btn-glass{background:rgba(247,240,230,.16)}
 .on-dark .btn-glass:hover,.wt .btn-glass:hover{background:var(--on);color:var(--ink)}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -55,7 +57,7 @@ a{color:inherit}a:hover{color:#B8782A}
 .tag{position:absolute;z-index:6;background:rgba(18,13,10,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--on);font:700 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:9px 13px;border-radius:999px;pointer-events:none}
 
 /* header */
-.nav{position:sticky;top:0;z-index:60;background:rgba(251,248,243,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav{position:sticky;top:0;z-index:60;background:#FBF8F3}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
 .logo:hover{color:var(--ink)}
@@ -81,7 +83,7 @@ a{color:inherit}a:hover{color:#B8782A}
 .wt-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--brown)}
 .wt-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(18,13,10,.4) 0%,rgba(18,13,10,.04) 32%,rgba(18,13,10,.1) 58%,rgba(18,13,10,.8) 100%)}
 .wt-load{position:absolute;z-index:6;right:20px;top:20px;background:rgba(18,13,10,.6);color:var(--on);font:700 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:9px 13px;border-radius:999px}
-.sc-t{position:absolute;z-index:3;font-size:clamp(40px,6cqi,104px);width:max-content;max-width:min(8em,90%);color:#fff;opacity:0;visibility:hidden;will-change:opacity,transform,filter}
+.sc-t{position:absolute;z-index:3;font-size:clamp(40px,6cqi,104px);width:max-content;max-width:min(8em,90%);color:#fff;opacity:0;visibility:hidden;will-change:opacity,transform}
 .sc-t h2{font:var(--tw,500) 1em/.95 var(--head);overflow-wrap:break-word;letter-spacing:-.025em;text-transform:uppercase;text-shadow:0 2px 30px rgba(18,13,10,.35)}
 .sc-n{display:block;font:700 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
 .sc-cap{display:block;font:600 11px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(247,240,230,.85);margin-top:16px}
@@ -101,7 +103,7 @@ a{color:inherit}a:hover{color:#B8782A}
 .seg span{display:block;width:100%;height:3px;border-radius:2px;background:rgba(247,240,230,.28);overflow:hidden}
 .seg i{display:block;height:100%;background:var(--amber);transform-origin:left;transform:scaleX(0)}
 .seg:hover span{background:rgba(247,240,230,.5)}
-.wt-frame{overscroll-behavior:contain}
+.wt-canvas{background:none}
 .wt-hint{display:flex;align-items:center;gap:10px;margin-left:10px;font:700 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:rgba(247,240,230,.85);white-space:nowrap}
 .mouse{position:relative;width:20px;height:30px;border:1.5px solid rgba(247,240,230,.8);border-radius:10px;flex:none}
 .mouse i{position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:var(--amber);animation:wheel 1.6s ease-in-out infinite}
@@ -130,7 +132,7 @@ a{color:inherit}a:hover{color:#B8782A}
 .pj-intro{position:relative;height:100%;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
 .pj-intro h3{font:800 34px/1 var(--head);letter-spacing:-.02em;color:var(--on)}
 .pj-intro p{color:var(--cmute);font-size:16px}
-.pj-cap{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 8px 12px 18px;border-radius:18px;background:rgba(18,13,10,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(247,240,230,.16)}
+.pj-cap{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 8px 12px 18px;border-radius:18px;background:rgba(18,13,10,.66);border:1px solid rgba(247,240,230,.16)}
 .pj-cap h3{font:700 17px/1.2 var(--head);color:#fff}
 .pj-cap p{font-size:13px;color:var(--cmute)}
 .pj-go{width:38px;height:38px;flex:none;border-radius:50%;background:var(--on);color:var(--ink);display:flex;align-items:center;justify-content:center}
@@ -138,7 +140,7 @@ a{color:inherit}a:hover{color:#B8782A}
 
 /* marquee */
 .mq-wrap{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;min-height:73px;padding:0 12px;background:linear-gradient(90deg,#241913 0%,#2B1E16 50%,#241913 100%)}
-.mq{position:relative;overflow:hidden;padding:12px 0;border-radius:999px;background:rgba(247,240,230,.06);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(247,240,230,.16);box-shadow:inset 0 1px 0 rgba(247,240,230,.08);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq{position:relative;overflow:hidden;padding:12px 0;border-radius:999px;background:rgba(247,240,230,.06);border:1px solid rgba(247,240,230,.16);box-shadow:inset 0 1px 0 rgba(247,240,230,.08);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .mq-track{display:flex;width:max-content;animation:mq 80s linear infinite}
 .mq-track span{display:flex;align-items:center;gap:56px;padding:0 28px;font:500 13px/1 var(--head);letter-spacing:.34em;text-transform:uppercase;white-space:nowrap;color:rgba(247,240,230,.86)}
 .mq-track span::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--amber)}
@@ -314,6 +316,10 @@ a{color:inherit}a:hover{color:#B8782A}
 .attach{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 18px;border:1px solid var(--cline);border-radius:999px;font-size:15px}
 .attach button{background:transparent;border:0;color:var(--amber);font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:44px;padding:0 12px}
 .form-note{font-size:14px;color:var(--cmute)}
+.form-note a{color:inherit}
+.form-err{margin:0;font-size:15px;line-height:1.5;color:#F3C9A8}
+.form-err a{color:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sent{background:rgba(247,240,230,.05);border:1px solid var(--cline);border-radius:24px;padding:44px 32px;display:flex;flex-direction:column;gap:16px;animation:rise .6s both}
 .sent h3{font:800 28px/1.1 var(--head)}
 .sent p{color:var(--cmute)}
@@ -589,8 +595,8 @@ a{color:inherit}a:hover{color:#B8782A}
 <section id="walkthrough" class="wt {{wtCls}}" ref="{{r.wt}}" style="height: {{wtH}}" aria-labelledby="wt-title">
 <div class="wt-sticky" style="height: {{wtInner}}">
 <div class="wt-frame" ref="{{r.frame}}">
-<video class="wt-video" ref="{{r.video}}" poster="{{videoPoster}}" style="object-position: {{videoFraming}}" muted="muted" playsinline="playsinline" preload="auto" disablepictureinpicture="disablepictureinpicture" aria-hidden="true" tabindex="-1"></video>
-<sc-if value="{{videoFailed}}" hint-placeholder-val="{{ false }}"><img class="wt-video" src="{{videoPoster}}" alt="Still from the walkthrough" style="object-position: {{videoFraming}}"></sc-if>
+<img class="wt-video" src="{{videoPoster}}" alt="" style="object-position: {{videoFraming}}">
+<canvas class="wt-video wt-canvas" ref="{{r.video}}" style="object-position: {{videoFraming}}" aria-hidden="true"></canvas>
 <div class="wt-shade" aria-hidden="true"></div>
 <div class="wt-intro" ref="{{r.intro}}">
 <div class="wt-intro-shade" aria-hidden="true"></div>
@@ -602,7 +608,7 @@ a{color:inherit}a:hover{color:#B8782A}
 <div class="sc-t {{rm.cls}}" style="margin-top: 0px; margin-left: 0px; margin-right: 0px">
 <span class="sc-n" style="font-size: 7px; font-weight: 400">{{rm.n}} / {{rm.short}}</span>
 <h2 style="position: relative; top: 0px; left: 0px; text-align: {{rm.textAlign}}; font-size: 18px">{{rm.title}}</h2>
-<span class="sc-cap" style="font-size: 7px; font-weight: 400; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background-color: #F7F0E600; color: #FFFFFF">{{rm.caption}}</span>
+<span class="sc-cap" style="font-size: 7px; font-weight: 400; background-color: #F7F0E600; color: #FFFFFF">{{rm.caption}}</span>
 </div>
 </sc-for>
 <sc-if value="{{videoLoading}}" hint-placeholder-val="{{ false }}"><span class="wt-load" role="status">Loading walkthrough…</span></sc-if>
@@ -652,7 +658,7 @@ a{color:inherit}a:hover{color:#B8782A}
 </div>
 <sc-for list="{{projects}}" as="p" hint-placeholder-count="2">
 <a class="pj {{p.cls}}" href="{{p.href}}" aria-label="{{p.aria}}">
-<img src="{{p.cover}}" alt="">
+<img src="{{p.cover}}" alt="" decoding="async">
 <div class="pj-cap"><div><h3>{{p.name}}</h3><p>{{p.type}}</p></div><span class="pj-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></div>
 </a>
 </sc-for>
@@ -808,9 +814,13 @@ a{color:inherit}a:hover{color:#B8782A}
 <div class="attach"><span>Attached: <strong>{{dir.name}}</strong></span><button type="button" onClick="{{detach}}">Remove</button></div>
 </sc-if>
 <div class="row" style="justify-content: space-between">
-<button class="btn btn-light" type="submit">Send<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></button>
-<p class="form-note">[studio email]</p>
+<button class="btn btn-light" type="submit">{{sendLabel}}<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></button>
+<p class="form-note"><a href="mailto:Parasharyadrishti@gmail.com">Parasharyadrishti@gmail.com</a></p>
 </div>
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<sc-if value="{{sendErr}}" hint-placeholder-val="{{ false }}">
+<p class="form-err" role="alert">Sorry, that didn't send. Please email <a href="mailto:Parasharyadrishti@gmail.com">Parasharyadrishti@gmail.com</a> or call <a href="tel:+917405592386">+91 74055 92386</a>.</p>
+</sc-if>
 </form>
 </sc-if>
 <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
@@ -839,7 +849,7 @@ a{color:inherit}a:hover{color:#B8782A}
 </div>
 <div>
 <h4>Contact</h4>
-<ul class="foot-c"><li><a href="mailto:Parasharyadrishti@gmail.com"><svg class="fc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5l8.5 6.5 8.5-6.5"></path></svg><span>Parasharyadrishti@gmail.com</span></a></li><li><a href="tel:+917405592386"><svg class="fc-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"></path></svg><span>+91 74055 92386</span></a></li><li><a href="#" target="_blank" rel="noopener"><svg class="fc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg><span>[Instagram]</span></a></li></ul>
+<ul class="foot-c"><li><a href="mailto:Parasharyadrishti@gmail.com"><svg class="fc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5l8.5 6.5 8.5-6.5"></path></svg><span>Parasharyadrishti@gmail.com</span></a></li><li><a href="tel:+917405592386"><svg class="fc-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"></path></svg><span>+91 74055 92386</span></a></li><li><a href="https://www.instagram.com/drishtiparasharya_" target="_blank" rel="noopener"><svg class="fc-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg><span>@drishtiparasharya_</span></a></li></ul>
 </div>
 </div>
 <p class="foot-word" aria-hidden="true">Drishti <span>✦</span></p>
@@ -994,14 +1004,9 @@ var PROJECTS = [
    playback position: scroll down = the camera moves forward through the
    space, scroll up = it reverses. The section releases at the end.
 
-   • YOUR VIDEO: replace `src`. Upload your MP4 to this canvas (or send
-     it to Claude) and paste the address it returns ('/_blob/…'), or any
-     https:// link to an .mp4 or .webm file.
-     Best results: 1920×1080 H.264 MP4, no audio, one smooth camera
-     move, 10–40 s long, with a keyframe every 6–12 frames so scrubbing
-     is smooth, e.g.
-       ffmpeg -i walkthrough.mov -an -c:v libx264 -crf 20 -g 8
-              -pix_fmt yuv420p -movflags +faststart walkthrough.mp4
+   • FRAMES: the walkthrough is a folder of still frames (f001.webp …)
+     drawn by walkthrough.js as the page scrolls. To change it, cut a new
+     video into frames with ffmpeg and update `dir`, `count`, `seconds`.
    • `poster`: a still of the video's first frame. Shown while the video
      loads, and instead of it if it cannot play.
    • ROOM TITLES: each room has `start` and `end` in SECONDS of the
@@ -1017,11 +1022,11 @@ var PROJECTS = [
    • Set `isPlaceholder` to false once the video is your own.
    ===================================================================== */
 var WALKTHROUGH_VIDEO = {
-  src: 'assets/90d8341704e770108c60386cbd860178.mp4',     /* Drishti renders walkthrough (24 s: living room, kitchen, bedroom 1, bedroom 2) — replace with a new video any time */
+  frames: { dir: 'assets/walkthrough/phone/', count: 288, near: 8, seconds: 24 },   /* frames cut from the 24 s walkthrough render */
   poster: 'assets/3101cb95ffe927525399c121e5105b2a.jpg',  /* first frame of that video */
   isPlaceholder: false,
   framing: 'center',
-  scrollLengthScreens: 8,
+  scrollLengthScreens: 4,
   rooms: [
     { title: 'The Living Room', caption: 'Curved seating, warm timber, soft greens', start: 0,    end: 5.6,  align: 'top-left' },
     { title: 'The Kitchen',     caption: 'Walnut, stone, fluted glass',              start: 6.8,  end: 11.9, align: 'top-right' },
@@ -1033,8 +1038,6 @@ var WALKTHROUGH_VIDEO = {
 
 var WT_FADE = 0.45;
 var WT_INTRO = 0.1;             /* share of the scroll the opening "Interior Designer in Ahmedabad" slide holds on the first frame */              /* seconds a title takes to fade in / out */
-var WT_LOAD_TIMEOUT = 15000;     /* ms before giving up on the video and releasing the section */
-var WT_CANVAS_WHEEL = 3600;      /* canvas preview only: wheel distance that scrubs the whole video */
 
 /* "Every choice has a reason" — each material is an invisible clickable area on the photo;
    clicking it lights up the exact shape of that material (shape masks are uploaded images, one set per item, in this order).
@@ -1121,10 +1124,13 @@ var DR_SECS = ['work', 'details', 'ba2', 'book', 'services', 'about'];
 
 function wtClamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 
+/* website enquiries are emailed to the studio through FormSubmit */
+var ENQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/Parasharyadrishti@gmail.com';
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { pj: -1, pjClosing: false, lb: -1, menu: false, hot: -1, bkStep: 0, bkSel: DESIGN_BOOK.map(function () { return -1; }), attach: false, sent: false, step: 3, mobile: false, live: false, anim: false, vh: 900, room: 0, interacted: false, vReady: false, vFailed: false, seen: {} };
+    this.state = { pj: -1, pjClosing: false, lb: -1, menu: false, hot: -1, bkStep: 0, bkSel: DESIGN_BOOK.map(function () { return -1; }), attach: false, sent: false, sending: false, sendErr: false, step: 3, mobile: false, live: false, anim: false, vh: 900, room: 0, interacted: false, vReady: false, vFailed: false, seen: {} };
     this.els = {};
     this.r = {};
     var self = this;
@@ -1138,14 +1144,14 @@ class Component extends DCLogic {
     this.wheelP = 0;       /* canvas-preview / fallback progress 0..1 */
     this.lastVt = -1;
     this.dur = 0;
-    this.seekBusy = false;
-    this.seekAt = 0;
+
+
     this.reduced = false;
     this.dragging = false;
     this.dead = false;
     this.tick = this.tick.bind(this);
     this.loop = this.loop.bind(this);
-    this.onScroll = function () { if (!self.raf) self.raf = requestAnimationFrame(self.tick); };
+    this.onScroll = function () { self.kick(); if (!self.raf) self.raf = requestAnimationFrame(self.tick); };
     this.onResize = function () { self.measure(); };
     this.toggleMenu = function () { self.setState({ menu: !self.state.menu }); };
     this.closeMenu = function () { self.setState({ menu: false }); };
@@ -1200,30 +1206,11 @@ class Component extends DCLogic {
     };
 
     /* ---- walkthrough video plumbing ---- */
-    this.onMeta = function () {
-      var v = self.els.video;
-      if (!v || self.dead) return;
-      var d = v.duration;
-      self.dur = isFinite(d) && d > 0 ? d : 0;
-      clearTimeout(self.loadTimer);
-      self.lastVt = -1;
-      self.setState({ vReady: true, vFailed: false }, function () { self.measure(); });
-    };
-    this.onSeeked = function () { self.seekBusy = false; };
     this.onVideoError = function () {
       if (self.dead || self.state.vReady) return;
-      clearTimeout(self.loadTimer);
       self.setState({ vFailed: true }, function () { self.measure(); });
     };
-    this.unlock = function () {
-      /* some mobile browsers only paint seeked frames after one play() */
-      var v = self.els.video;
-      document.removeEventListener('touchstart', self.unlock, true);
-      document.removeEventListener('pointerdown', self.unlock, true);
-      if (!v || self.unlocked) return;
-      self.unlocked = true;
-      try { var pr = v.play(); if (pr && pr.then) pr.then(function () { v.pause(); }).catch(function () {}); else v.pause(); } catch (e) {}
-    };
+    this.kick = function () { if (!self.loopId && !self.dead) self.loopId = requestAnimationFrame(self.loop); };
     this.duration = function () {
       if (self.dur) return self.dur;
       var rooms = WALKTHROUGH_VIDEO.rooms;
@@ -1248,30 +1235,6 @@ class Component extends DCLogic {
         if (self.reduced) self.p = pTarget;
       }
     };
-    /* canvas preview (no page scroll there): wheel / swipe over the frame scrubs instead */
-    this.consume = function (d) {
-      var s = self.state;
-      if (s.live || s.pin || !d || s.vFailed || self.holdIndex() >= 0) return false;
-      var t = self.wheelP;
-      if ((d > 0 && t >= 0.999) || (d < 0 && t <= 0.001)) return false;
-      self.wheelP = wtClamp(t + d / WT_CANVAS_WHEEL, 0, 1);
-      if (!s.interacted) self.setState({ interacted: true });
-      return true;
-    };
-    this.onWheel = function (e) {
-      var d = e.deltaY * (e.deltaMode === 1 ? 40 : (e.deltaMode === 2 ? 800 : 1));
-      if (self.consume(d)) e.preventDefault();
-    };
-    this.onTouchStart = function (e) { if (e.touches[0]) self.ty = e.touches[0].clientY; };
-    this.onTouchMove = function (e) {
-      if (!e.touches[0] || self.ty == null) return;
-      var y = e.touches[0].clientY;
-      var d = (self.ty - y) * 3;
-      self.ty = y;
-      if (self.consume(d)) e.preventDefault();
-    };
-    this.onTouchEnd = function () { self.ty = null; };
-
     this.pjScroll = function (dir) {
       var el = self.els.pjRow;
       if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: self.reduced ? 'auto' : 'smooth' });
@@ -1341,26 +1304,30 @@ class Component extends DCLogic {
         }
         return null;
       };
-      var place = function () {
+      /* one native smooth scroll, then a single correction if late images moved the target */
+      var go = function () {
         var el = find(); if (!el) return 0;
-        var off = h === '#top' ? 0 : 90;
-        var sc = scroller(el);
-        var d = el.getBoundingClientRect().top - (sc ? sc.getBoundingClientRect().top : 0) - off;
-        if (Math.abs(d) < 3) return 0;
-        if (sc) sc.scrollTop += d; else window.scrollTo(0, (window.pageYOffset || document.documentElement.scrollTop || 0) + d);
-        return d;
+        var sc = scroller(el), y = sc ? sc.scrollTop : window.pageYOffset;
+        var to = h === '#top' ? 0 : y + el.getBoundingClientRect().top - (sc ? sc.getBoundingClientRect().top : 0) - 90;
+        if (Math.abs(to - y) > 3) (sc || window).scrollTo({ top: to, behavior: self.reduced ? 'auto' : 'smooth' });
       };
-      /* jump, then keep re-settling for a moment: the pinned walkthrough above changes height as the page moves */
-      self.userMoved = false;
-      var mark = function () { self.userMoved = true; };
-      window.addEventListener('wheel', mark, { passive: true }); window.addEventListener('touchstart', mark, { passive: true });
-      var t0 = Date.now();
-      var loop = function () {
-        if (self.userMoved || Date.now() - t0 > 1500) { window.removeEventListener('wheel', mark); window.removeEventListener('touchstart', mark); return; }
-        place();
-        (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(loop);
+      var moved = false, mark = function () { moved = true; };
+      var evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+      var done = function () {
+        clearTimeout(self.goTimer);
+        window.removeEventListener('scrollend', done);
+        evs.forEach(function (n) { window.removeEventListener(n, mark); });
+        if (!moved) go();
       };
-      loop();
+      if (self.goDone) self.goDone();
+      self.goDone = function () { moved = true; done(); };
+      setTimeout(function () {   /* lets the phone menu close first */
+        if (moved) return;
+        evs.forEach(function (n) { window.addEventListener(n, mark, { passive: true }); });
+        go();
+        window.addEventListener('scrollend', done);
+        self.goTimer = setTimeout(done, 2500);
+      }, 40);
       if (h === '#enquiry-form') self.focusForm();
     };
     this.goKey = function (e) { if (e && (e.key === 'Enter' || e.key === ' ')) self.goTo(e); };
@@ -1369,7 +1336,22 @@ class Component extends DCLogic {
     };
     this.submit = function (e) {
       if (e && e.preventDefault) e.preventDefault();
-      self.setState({ sent: true });
+      if (self.state.sending) return;
+      var f = e.currentTarget, val = function (n) { return f.elements[n] ? f.elements[n].value.trim() : ''; };
+      var data = { _subject: 'New website enquiry from ' + val('name'), _template: 'table', _honey: val('_honey'),
+        name: val('name'), email: val('email'), 'Type of space': val('type'), message: val('message') || '(no message)' };
+      if (self.state.attach) DESIGN_BOOK.forEach(function (st, i) {
+        var o = st.options[self.state.bkSel[i]];
+        if (o) data['Design book: ' + st.label] = o.name;
+      });
+      self.setState({ sending: true, sendErr: false });
+      fetch(ENQUIRY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (String(r.success) !== 'true') throw new Error(r.message);
+          self.setState({ sending: false, sent: true });
+        })
+        .catch(function (x) { console.warn('Enquiry not sent:', x && x.message); self.setState({ sending: false, sendErr: true }); });
     };
     this.again = function () { self.setState({ sent: false, attach: false }); };
   }
@@ -1377,19 +1359,11 @@ class Component extends DCLogic {
   componentDidMount() {
     this.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     window.addEventListener('scroll', this.onScroll, { passive: true });
-    document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
     window.addEventListener('resize', this.onResize);
     var self = this;
     if (window.ResizeObserver && this.els.root) {
       this.ro = new ResizeObserver(this.onResize);
       this.ro.observe(this.els.root);
-    }
-    if (this.els.wt) {
-      this.wtEl = this.els.wt;
-      this.wtEl.addEventListener('wheel', this.onWheel, { passive: false });
-      this.wtEl.addEventListener('touchstart', this.onTouchStart, { passive: true });
-      this.wtEl.addEventListener('touchmove', this.onTouchMove, { passive: false });
-      this.wtEl.addEventListener('touchend', this.onTouchEnd, { passive: true });
     }
     if (this.els.pjRow) {
       /* mouse users drag the project row sideways (touch and trackpads swipe it natively) */
@@ -1412,51 +1386,26 @@ class Component extends DCLogic {
       });
       row.addEventListener('dragstart', function (e) { e.preventDefault(); });
     }
-    document.addEventListener('touchstart', this.unlock, true);
-    document.addEventListener('pointerdown', this.unlock, true);
     this.loadVideo();
     this.measure();
     this.t1 = setTimeout(function () { self.measure(); }, 400);
-    this.loopId = requestAnimationFrame(this.loop);
+    this.kick();
   }
 
   loadVideo() {
-    var v = this.els.video;
-    var self = this;
-    if (!v) return;
-    this.videoEl = v;
-    v.muted = true;
-    v.defaultMuted = true;
-    v.playsInline = true;
-    v.setAttribute('muted', '');
-    v.setAttribute('playsinline', '');
-    v.setAttribute('webkit-playsinline', '');
-    v.addEventListener('loadedmetadata', this.onMeta);
-    v.addEventListener('seeked', this.onSeeked);
-    v.addEventListener('error', this.onVideoError);
-    this.loadTimer = setTimeout(function () {
-      if (!self.state.vReady) self.onVideoError();
-    }, WT_LOAD_TIMEOUT);
-    var src = WALKTHROUGH_VIDEO.src;
-    var direct = function () { if (!self.dead) { v.src = src; v.load(); } };
-    /* download the whole file first so every frame can be reached instantly while scrubbing */
-    if (window.fetch && window.URL && URL.createObjectURL) {
-      fetch(src).then(function (res) {
-        if (!res.ok) throw new Error('status ' + res.status);
-        return res.blob();
-      }).then(function (blob) {
-        if (self.dead) return;
-        self.objUrl = URL.createObjectURL(blob);
-        v.src = self.objUrl;
-        v.load();
-      }).catch(direct);
-    } else {
-      direct();
-    }
+    var self = this, fr = WALKTHROUGH_VIDEO.frames;
+    this.dur = fr.seconds;
+    if (!this.els.video || this.reduced || !window.DPFrames) return;
+    this.player = window.DPFrames(this.els.video, {
+      dir: fr.dir, count: fr.count, near: fr.near,
+      onReady: function () { self.setState({ vReady: true }); },
+      onFail: this.onVideoError
+    });
   }
 
   componentDidUpdate(prevProps) {
     this.lastVt = -1;
+    this.kick();
     if (prevProps && prevProps.showScene !== this.props.showScene) this.measure();
   }
 
@@ -1465,29 +1414,12 @@ class Component extends DCLogic {
     clearTimeout(this.pjTimer);
     try { document.documentElement.style.overflow = ''; document.body.style.overflow = ''; } catch (e) {}
     window.removeEventListener('scroll', this.onScroll);
-    document.removeEventListener('scroll', this.onScroll, { capture: true });
     window.removeEventListener('resize', this.onResize);
-    document.removeEventListener('touchstart', this.unlock, true);
-    document.removeEventListener('pointerdown', this.unlock, true);
     if (this.ro) this.ro.disconnect();
-    if (this.wtEl) {
-      this.wtEl.removeEventListener('wheel', this.onWheel);
-      this.wtEl.removeEventListener('touchstart', this.onTouchStart);
-      this.wtEl.removeEventListener('touchmove', this.onTouchMove);
-      this.wtEl.removeEventListener('touchend', this.onTouchEnd);
-    }
-    var v = this.videoEl;
-    if (v) {
-      v.removeEventListener('loadedmetadata', this.onMeta);
-      v.removeEventListener('seeked', this.onSeeked);
-      v.removeEventListener('error', this.onVideoError);
-      try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {}
-    }
-    if (this.objUrl) URL.revokeObjectURL(this.objUrl);
+    if (this.player) this.player.destroy();
     if (this.raf) cancelAnimationFrame(this.raf);
     if (this.loopId) cancelAnimationFrame(this.loopId);
     clearTimeout(this.t1);
-    clearTimeout(this.loadTimer);
   }
 
   innerH() {
@@ -1508,7 +1440,10 @@ class Component extends DCLogic {
     var w = root ? root.clientWidth : 1440;
     var vh = window.innerHeight || 900;
     var mobile = w < 640;
-    var live = vh < 1300;
+    /* a phone's address bar hiding must not resize the pinned section mid-scroll */
+    if (w === this.lastW && window.matchMedia('(pointer: coarse)').matches) vh = this.state.vh;
+    this.lastW = w;
+    var live = true;
     var anim = live && !this.reduced;
     /* pin only on a real scrolling page, with motion allowed, and while the video hasn't failed */
     /* on phones the walkthrough plays by itself at the video's own shape instead of being scrolled */
@@ -1523,7 +1458,7 @@ class Component extends DCLogic {
   }
 
   loop(now) {
-    this.loopId = requestAnimationFrame(this.loop);
+    this.loopId = 0;
     var dt = this.lastFrame ? wtClamp(now - this.lastFrame, 0, 80) : 16;
     this.lastFrame = now;
     var s = this.state;
@@ -1551,15 +1486,8 @@ class Component extends DCLogic {
     io = io * io * (3 - 2 * io);
     var vp = hold >= 0 ? this.p : wtClamp((this.p - WT_INTRO) / (1 - WT_INTRO), 0, 1);
     var t = vp * Math.max(0, dur - 0.05);
-    var v = this.els.video;
-    if (v && s.vReady && !s.vFailed && v.readyState >= 1) {
-      if (this.seekBusy && now - this.seekAt > 300) this.seekBusy = false;
-      if (!this.seekBusy && Math.abs(v.currentTime - t) > 0.01) {
-        this.seekBusy = true;
-        this.seekAt = now;
-        try { v.currentTime = t; } catch (e) { this.seekBusy = false; }
-      }
-    }
+    if (this.player) this.player.seek(vp);
+    if (target !== this.p) this.kick(); else this.lastFrame = 0;
     if (Math.abs(t - this.lastVt) < 0.001 && Math.abs(io - (this.lastIo == null ? -1 : this.lastIo)) < 0.001) return;
     this.lastVt = t;
     this.lastIo = io;
@@ -1598,7 +1526,6 @@ class Component extends DCLogic {
         el.style.opacity = o.toFixed(3);
         el.style.visibility = o > 0.001 ? 'visible' : 'hidden';
         el.style.transform = calm ? 'none' : 'translate3d(0,' + ((1 - tin) * 40 - (1 - tout) * 20).toFixed(1) + 'px,0)';
-        el.style.filter = calm || o > 0.98 ? 'none' : 'blur(' + ((1 - o) * 8).toFixed(1) + 'px)';
       }
       if (segs[i]) segs[i].style.transform = 'scaleX(' + wtClamp((t - rm.start) / Math.max(0.1, end - rm.start), 0, 1).toFixed(3) + ')';
     }
@@ -1742,7 +1669,7 @@ class Component extends DCLogic {
       videoFraming: WALKTHROUGH_VIDEO.framing || 'center',
       showPlaceholderTag: !!WALKTHROUGH_VIDEO.isPlaceholder,
       videoFailed: s.vFailed,
-      videoLoading: !s.vReady && !s.vFailed,
+      videoLoading: false,
       liveRoom: rooms[s.room] ? rooms[s.room].title : '',
       wtCls: s.pin ? 'pin' : '',
       wtH: s.pin ? Math.round(inner + s.vh * WALKTHROUGH_VIDEO.scrollLengthScreens) + 'px' : 'auto',
@@ -1784,6 +1711,8 @@ class Component extends DCLogic {
       detach: this.detach,
       submit: this.submit,
       again: this.again,
+      sendLabel: s.sending ? 'Sending…' : 'Send',
+      sendErr: s.sendErr,
       focusForm: this.focusForm,
       goTo: this.goTo,
       goKey: this.goKey,

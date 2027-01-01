@@ -8,7 +8,9 @@ Static website, ready to host. No build step, no server code.
 - `project-1.html` … `project-7.html` — project pages (+ `-m` phone versions)
 - `transformation.html` — before & after page (+ `transformation-m.html`)
 - `support.js` — the page runtime (must stay next to the HTML files)
-- `assets/` — all photos, the walkthrough video and the favicon
+- `walkthrough.js` — draws the scroll walkthrough from `assets/walkthrough/`
+- `assets/` — all photos, walkthrough frames and the favicon
+  (the `.mp4` is only the source of those frames; the site does not load it)
 
 Each page sends phones (screens 640px wide or less) to its `-m` version and
 larger screens to the desktop version automatically, so share only the main
@@ -40,8 +42,12 @@ there is no build command and the publish directory is the folder root.
 
 ## Local preview
 `python3 -m http.server 8000` in this folder, then open http://localhost:8000
-(opening the files directly with file:// will not play the video).
+(opening the files directly with file:// will not play the walkthrough).
 
-## Still to fill in
-- Instagram link in the footer currently says `[Instagram]` and links to `#`.
+## Enquiry form
+Enquiries are emailed to Parasharyadrishti@gmail.com through FormSubmit (free).
+The first time the form is sent from a new web address, FormSubmit emails an
+"Activate Form" link to that inbox. Click it once; enquiries arrive after that.
+
+## Still to check
 - Footer line "Photos shown are placeholders." — remove if no longer true.
