@@ -555,14 +555,19 @@ a{color:inherit}a:hover{color:#B8782A}
 .fc-i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--amber)}
 @container dr (max-width: 1080px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container dr (max-width: 640px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
-/* phone walkthrough: wide photo on top, room title on the dark panel below */
+/* phone walkthrough: title, then the nearly uncropped 4:3 photo, then text and button */
 @container dr (max-width: 640px){
-.wt-video{height:71%}
-.wt-shade{background:linear-gradient(180deg,rgba(18,13,10,.4) 0%,rgba(18,13,10,.04) 24%,rgba(18,13,10,0) 52%,var(--brown) 71%)}
-.sc-t{top:auto!important;bottom:94px;left:16px!important;right:16px!important;margin:0;width:auto;max-width:none;text-align:left}
+.wt-frame{--ph:calc((100cqi - 16px)*.75)}
+.wt-video{top:calc(50% - var(--ph)/2);bottom:auto;height:var(--ph)}
+.wt-shade,.wt-intro-shade{display:none}
+.wt-intro-t .wt-intro-h{top:auto!important;bottom:calc(50% + var(--ph)/2 + 18px);left:16px!important;width:auto!important;font-size:clamp(26px,9cqi,36px)!important}
+.sc-t{top:auto!important;bottom:calc(50% + var(--ph)/2 + 18px);left:16px!important;right:16px!important;margin:0;width:auto;max-width:none;text-align:left}
 .sc-t h2{font-size:28px!important;text-align:left!important}
 .sc-t .sc-n,.sc-t .sc-cap{font-size:10px!important;letter-spacing:.14em}
-.wt-copy .wt-intro-p{top:auto!important;bottom:60px;width:100%!important;max-width:320px;margin:0!important;font-size:10px!important;letter-spacing:.12em}
+.wt-copy .wt-intro-p{top:auto!important;bottom:54px;width:100%!important;max-width:330px;margin:0!important;font-size:10px!important;line-height:1.5;letter-spacing:.1em}
+.pj-a{width:66cqi;height:270px}
+.pj-b,.pj-c,.pj-d{width:72cqi;height:270px!important}
+.about-photo{aspect-ratio:1/1;width:82%;margin:0 auto}
 }
 </style>
 </helmet>
@@ -817,7 +822,10 @@ a{color:inherit}a:hover{color:#B8782A}
 <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required="required" ref="{{r.nameInput}}"></div>
 <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required="required"></div>
 </div>
+<div class="form-2">
+<div class="field"><label for="f-phone">Contact number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required="required" pattern="[0-9+ \(\)\-]{8,18}" title="Please enter a valid phone number"></div>
 <div class="field"><label for="f-type">Type of space</label><select id="f-type" name="type"><option>A home</option><option>A workplace</option><option>Something else</option></select></div>
+</div>
 <div class="field"><label for="f-msg">A little about it</label><textarea id="f-msg" name="message" rows="2"></textarea></div>
 <sc-if value="{{attached}}" hint-placeholder-val="{{ false }}">
 <div class="attach"><span>Attached: <strong>{{dir.name}}</strong></span><button type="button" onClick="{{detach}}">Remove</button></div>
@@ -1350,7 +1358,7 @@ class Component extends DCLogic {
       var f = e.currentTarget, val = function (n) { return f.elements[n] ? f.elements[n].value.trim() : ''; };
       if (val('_honey')) return;   /* only bots fill the hidden field */
       var data = { access_key: ENQUIRY_KEY, subject: 'New website enquiry from ' + val('name'), from_name: 'Drishti Parasharya Interiors website',
-        name: val('name'), email: val('email'), 'Type of space': val('type'), message: val('message') || '(no message)' };
+        name: val('name'), email: val('email'), 'Contact number': val('phone'), 'Type of space': val('type'), message: val('message') || '(no message)' };
       if (self.state.attach) DESIGN_BOOK.forEach(function (st, i) {
         var o = st.options[self.state.bkSel[i]];
         if (o) data['Design book: ' + st.label] = o.name;
@@ -1403,6 +1411,21 @@ class Component extends DCLogic {
     this.measure();
     this.t1 = setTimeout(function () { self.measure(); }, 400);
     this.kick();
+    this.openHash();
+  }
+
+  /* arriving from another page with a link such as index.html#contact */
+  openHash() {
+    var id = location.hash.slice(1), moved = false;
+    if (!id || !document.getElementById(id)) return;
+    var mark = function () { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { window.addEventListener(n, mark, { passive: true, once: true }); });
+    var place = function () {
+      var el = document.getElementById(id);
+      if (el && !moved) window.scrollTo({ top: window.pageYOffset + el.getBoundingClientRect().top - 90, behavior: 'instant' });
+    };
+    [0, 150, 500, 1200, 2200].forEach(function (t) { setTimeout(place, t); });   /* settle while fonts and photos load */
+    history.replaceState(null, '', location.pathname + location.search);
   }
 
   loadVideo() {

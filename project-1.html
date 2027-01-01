@@ -86,7 +86,7 @@ a{color:inherit}a:hover{color:#B8782A}
 .pback span{display:none}
 .pback{padding:0 12px}
 .pin{padding:14px 14px 36px}
-.phero{height:clamp(300px,110cqi,460px);border-radius:22px}
+.phero{height:clamp(220px,66cqi,400px);border-radius:22px}
 .phero-t{left:20px;right:20px;bottom:22px}
 .pintro{grid-template-columns:minmax(0,1fr);padding:32px 0 36px}
 .pdesc{font-size:18px}
@@ -111,7 +111,7 @@ a{color:inherit}a:hover{color:#B8782A}
 .pph img{position:static;display:block;width:100%;height:auto;border-radius:20px}
 .pph.wide img{width:auto;max-width:100%;max-height:820px;margin:0 auto}
 .pph:hover img{transform:none}
-@container dr (max-width: 640px){.pph,.pph.wide{width:100%}}
+@container dr (max-width: 640px){.pph img{border-radius:14px}.pph.wide img{max-height:60vh}}
 .logo b,.logo i{white-space:nowrap}
 @container dr (max-width: 640px){.logo{gap:7px}.logo b{font-size:13px;letter-spacing:.03em}.logo i{font-size:11px}}
 .logo i{display:inline}
@@ -151,7 +151,7 @@ a{color:inherit}a:hover{color:#B8782A}
 </sc-for>
 <div class="pnext">
 <a class="pnext-card" href="{{nextHref}}"><img src="{{next.cover}}" alt=""><span><small>Next project</small><b>{{next.name}}</b></span></a>
-<a class="btn" href="{{homeHref}}">Discuss a project like this<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+<a class="btn" href="{{contactHref}}">Discuss a project like this<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
 </div>
 </main>
 
@@ -386,6 +386,7 @@ class Component extends DCLogic {
       next: { name: PROJECTS[ni].name, cover: coverOf(PROJECTS[ni]) },
       nextHref: PAGE_LINKS.projects[ni] || PAGE_LINKS.home,
       homeHref: PAGE_LINKS.home,
+      contactHref: PAGE_LINKS.home + '#contact',
       lbOpen: s.lb >= 0,
       lb: lb,
       lbStyle: s.live ? 'position: fixed; inset: 0' : 'position: absolute; left: 0; right: 0; top: ' + (this.lbTop || 0) + 'px; height: 860px',
