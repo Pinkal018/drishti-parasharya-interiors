@@ -515,10 +515,10 @@ a{color:inherit}a:hover{color:#B8782A}
 .wt-intro-p{max-width:560px;user-select:text;-webkit-user-select:text;font:700 11px/1.6 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(18,13,10,.45)}
 @container dr (max-width: 640px){.wt-intro-t{top:9%;left:18px;font-size:clamp(28px,9cqi,44px);max-width:88%}.wt-intro-p{font-size:8.5px;letter-spacing:.16em;max-width:100%}}
 @container dr (max-width: 640px){
-.wt-sticky{height:calc(100vh - 72px)}
-.wt-frame{height:100%}
+.wt-frame{height:auto}
+.wt-frame::before{content:"";display:block;aspect-ratio:1/1}
 .wt-video{object-fit:cover}
-.wt-ui{padding:14px 16px 22px;row-gap:10px}
+.wt-ui{position:relative;padding:14px 16px 10px;row-gap:10px}
 .wt-meta{display:none}
 .wt-ui .row{width:auto;justify-content:flex-start}
 .wt-ui .btn{flex:0 0 auto;min-height:40px;padding:0 18px;font-size:10px;gap:10px}
@@ -555,20 +555,6 @@ a{color:inherit}a:hover{color:#B8782A}
 .fc-i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--amber)}
 @container dr (max-width: 1080px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container dr (max-width: 640px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
-/* phone walkthrough: title, then the nearly uncropped 4:3 photo, then text and button */
-@container dr (max-width: 640px){
-.wt-frame{--ph:calc((100cqi - 16px)*.75)}
-.wt-video{top:calc(50% - var(--ph)/2);bottom:auto;height:var(--ph)}
-.wt-shade,.wt-intro-shade{display:none}
-.wt-intro-t .wt-intro-h{top:auto!important;bottom:calc(50% + var(--ph)/2 + 18px);left:16px!important;width:auto!important;font-size:clamp(26px,9cqi,36px)!important}
-.sc-t{top:auto!important;bottom:calc(50% + var(--ph)/2 + 18px);left:16px!important;right:16px!important;margin:0;width:auto;max-width:none;text-align:left}
-.sc-t h2{font-size:28px!important;text-align:left!important}
-.sc-t .sc-n,.sc-t .sc-cap{font-size:10px!important;letter-spacing:.14em}
-.wt-copy .wt-intro-p{top:auto!important;bottom:54px;width:100%!important;max-width:330px;margin:0!important;font-size:10px!important;line-height:1.5;letter-spacing:.1em}
-.pj-a{width:66cqi;height:270px}
-.pj-b,.pj-c,.pj-d{width:72cqi;height:270px!important}
-.about-photo{aspect-ratio:1/1;width:82%;margin:0 auto}
-}
 </style>
 </helmet>
 <div class="dr {{rootCls}}" ref="{{r.root}}" style="--tw: {{titleWeight}}">
@@ -1709,7 +1695,7 @@ class Component extends DCLogic {
       liveRoom: rooms[s.room] ? rooms[s.room].title : '',
       wtCls: s.pin ? 'pin' : '',
       wtH: s.pin ? Math.round((s.mobile ? s.vh - 72 : inner) + s.vh * WALKTHROUGH_VIDEO.scrollLengthScreens) + 'px' : 'auto',
-      wtInner: s.mobile ? 'calc(100dvh - 72px)' : (s.live ? inner + 'px' : '780px'),
+      wtInner: s.mobile ? 'auto' : (s.live ? inner + 'px' : '780px'),
       showHint: !s.interacted && hold < 0 && !s.vFailed && !s.mobile,
       hintText: s.live ? 'Scroll to walk through' : 'Scroll over the video',
       r: this.r,
