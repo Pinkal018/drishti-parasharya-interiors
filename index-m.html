@@ -1356,7 +1356,9 @@ class Component extends DCLogic {
         if (o) data['Design book: ' + st.label] = o.name;
       });
       self.setState({ sending: true, sendErr: false });
-      fetch(ENQUIRY_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      var body = new FormData();   /* plain form data: Web3Forms refuses the browser pre-check that JSON triggers */
+      Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
+      fetch(ENQUIRY_ENDPOINT, { method: 'POST', body: body })
         .then(function (r) { return r.json(); })
         .then(function (r) {
           if (String(r.success) !== 'true') throw new Error(r.message);
